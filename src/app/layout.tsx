@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Syne } from "next/font/google";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildWebsiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -56,11 +61,21 @@ export default function RootLayout({
       className={`${inter.variable} ${syne.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
+      <head>
+        <link rel="preconnect" href="https://media.rawg.io" />
+        <JsonLd data={buildWebsiteJsonLd()} />
+      </head>
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased flex flex-col">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        {children}
+        <ThemeProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
